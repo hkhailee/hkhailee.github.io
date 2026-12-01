@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hailee Kiesecker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday personal site, confident and plain
+   IDEA a data-flow schematic: every project is a pipeline from raw source to working product
+   PICTURE hero flow board, five rows of source to process to product, a token moving along each
+   COLOUR ice ground, deep ink, hot pink for the things she built; night is ink ground with ice text
+   TYPE Space Grotesk for names and titles, Inter for text
+   LAYOUT laptop: name across the top, flow board full width beneath; phone: name, then rows stacked */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5864,#9fbfcb);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#9cc3d1,#24546a);--pink:#ff2e7e;--pinkink:light-dark(#c4004f,#ff6fa5);--deep:light-dark(#06222e,#021720);--deepink:#dff1f7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:var(--pinkink);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .disp{font-size:18px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;display:inline-block;padding:10px 0}
+nav a:hover{color:var(--pinkink)}
+.hero h1{font-size:clamp(40px,7vw,72px)}
+.lede{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.lede p{margin:0;font-size:17px;color:var(--soft);max-width:60ch}
+.lede strong{color:var(--ink);font-weight:600}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,22px)}
+.fhead,.frow{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);align-items:center}
+.fhead{font-size:13px;color:var(--soft);font-weight:600;padding:0 4px 8px}
+.fhead span:nth-child(2){grid-column:3}.fhead span:nth-child(3){grid-column:5}
+.frow{padding:7px 0}
+.frow+.frow{border-top:1px dashed var(--line)}
+.chip{padding:10px 12px;border-radius:9px;font-size:14px;line-height:1.3;border:1px solid var(--line);background:var(--bg)}
+.chip small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.chip.out{background:var(--deep);color:var(--deepink);border-color:var(--deep);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px}
+.chip.out small{color:#9fbfcb;font-family:Inter,sans-serif;font-weight:400}
+.chip.out.mine{background:var(--pink);border-color:var(--pink);color:#fff}
+.chip.out.mine small{color:#ffe1ec}
+.pipe{position:relative;height:2px;background:var(--line);margin:0 4px}
+.pipe::after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left:7px solid var(--line);border-right:0}
+.pipe i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--pink);animation:run 2.4s linear infinite}
+.frow:nth-child(3) .pipe i{animation-delay:-.5s}.frow:nth-child(4) .pipe i{animation-delay:-1s}.frow:nth-child(5) .pipe i{animation-delay:-1.5s}.frow:nth-child(6) .pipe i{animation-delay:-2s}.frow:nth-child(7) .pipe i{animation-delay:-.25s}.frow:nth-child(8) .pipe i{animation-delay:-1.25s}.frow:nth-child(9) .pipe i{animation-delay:-1.75s}
+@keyframes run{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 8px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pipe i{animation:none;left:calc(50% - 4px)}}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:12px}
+.key b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.sec h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:10px}
+.sec>.wrap>p.intro{color:var(--soft);max-width:62ch;margin:0 0 28px;font-size:17px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 48px;padding:36px 0;border-top:1px solid var(--line);align-items:start}
+.proj h3{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.proj .what{font-size:17px;margin:0 0 14px}
+.proj ul{margin:0 0 16px;padding-left:20px}
+.proj li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.status{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:12px;background:var(--deep);color:var(--deepink)}
+.status.live{background:var(--pink);color:#fff}
+.vis{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px)}
+.vis .cap{font-size:13px;color:var(--soft);margin:12px 0 0}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 20px;position:relative}
+.box{border:1.5px solid var(--ink);border-radius:10px;padding:12px;background:var(--bg);position:relative}
+.box h4{margin:0 0 2px;font:700 16px/1.2 "Space Grotesk",sans-serif}
+.box p{margin:0;font-size:13px;color:var(--soft)}
+.box.hot{border-color:var(--pink);box-shadow:inset 4px 0 0 var(--pink)}
+.down::after{content:"";position:absolute;left:50%;bottom:-27px;width:2px;height:26px;background:var(--ink)}
+.side::before{content:"";position:absolute;top:50%;right:-21px;width:20px;height:2px;background:var(--ink)}
+.wide{grid-column:1/-1}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;gap:10px 6px}
+.ba .pane{border-radius:10px;padding:14px;font-size:14px;line-height:1.5;border:1px solid var(--line);background:var(--bg)}
+.ba .pane b{display:block;font:700 13px/1 "Space Grotesk",sans-serif;margin-bottom:8px;color:var(--soft)}
+.ba .arrow{text-align:center;font:700 22px/1 "Space Grotesk",sans-serif;color:var(--pinkink)}
+mark.pii{background:color-mix(in srgb,var(--pink) 22%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+code.tok{font:600 13px/1 ui-monospace,Menlo,monospace;background:var(--deep);color:var(--deepink);padding:2px 5px;border-radius:4px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rc{border-radius:12px;padding:14px 12px;background:var(--deep);color:var(--deepink);min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 0 color-mix(in srgb,var(--deep) 45%,transparent)}
+.rc:nth-child(2){background:var(--pink);color:#fff;transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 6px 0 #b1004a}
+.rc small{font-size:13px;opacity:.8}
+.rc p{margin:0;font:700 15px/1.25 "Space Grotesk",sans-serif}
+.health{margin-top:20px;font-size:13px;color:var(--soft)}
+.bar{height:12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--pink),#ff7aab);border-radius:99px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.modes div{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)}
+.modes b{display:block;font:700 15px/1.2 "Space Grotesk",sans-serif;color:var(--ink)}
+.ge{display:grid;gap:6px}
+.gehead,.gerow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr);gap:12px;align-items:center}
+.gehead{font-size:13px;color:var(--soft);font-weight:600;padding:0 12px}
+.gerow{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px}
+.gerow b{font:700 15px/1.2 "Space Grotesk",sans-serif}
+.gerow span{color:var(--soft);font-size:13px}
+.phases{display:grid;gap:8px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.ph b{font:700 15px/1.2 "Space Grotesk",sans-serif}
+.ph span{grid-column:1;font-size:13px;color:var(--soft)}
+.ph em{grid-column:2;grid-row:1/3;font-style:normal;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.ph.done{background:var(--deep);border-color:var(--deep);color:var(--deepink)}
+.ph.done span{color:#9fbfcb}
+.ph.done em{background:var(--pink);border-color:var(--pink);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps div{border-radius:10px;padding:12px;background:var(--bg);border:1px solid var(--line);font-size:14px;position:relative}
+.steps div b{display:block;font:700 15px/1.2 "Space Grotesk",sans-serif;margin-bottom:4px}
+.steps div:last-child{background:var(--deep);color:var(--deepink);border-color:var(--deep)}
+.small{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.small h3{font-size:24px;margin-bottom:4px}
+.small p{margin:0;color:var(--soft)}
+.exp{background:var(--deep);color:var(--deepink)}
+.exp a{color:#ff8bb6}
+.exp .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 56px}
+.exp h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:12px}
+.exp p{color:#b8d4de;margin:0 0 12px;max-width:60ch}
+.role{border-top:1px solid #24546a;padding:18px 0}
+.role:first-child{border-top:0;padding-top:0}
+.role h3{font-size:22px;margin-bottom:4px}
+.role .when{font-size:14px;color:#9fbfcb;margin-bottom:8px}
+.role ul{margin:0;padding-left:20px;color:#dff1f7}
+.role li{margin-bottom:6px}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.skills span{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid #24546a;white-space:nowrap}
+.skillgroups{display:grid;gap:14px;margin-top:20px}
+.skillgroups h4{margin:0 0 6px;font:700 15px/1.2 "Space Grotesk",sans-serif;color:#dff1f7}
+.skillgroups .skills{margin-top:0}
+.role b{font-weight:600}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}.lede{grid-template-columns:minmax(0,1fr)}.exp .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.gehead span:nth-child(3),.gerow span{display:none}.gehead,.gerow{grid-template-columns:minmax(0,1fr) auto}
+.fhead{display:none}
+.frow{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);row-gap:8px}
+.frow .p2,.frow .c2{grid-column:1/-1}
+.frow .c2{order:-1;font-size:13px;padding:6px 10px;background:transparent;border-style:dashed}
+.frow .c2 small{display:inline;margin-left:4px}
+.frow .p1{display:none}
+.frow .c1{grid-column:1}.frow .p2{grid-column:2;margin:0}.frow .c3{grid-column:3}
+.frow{grid-template-areas:none}
+.cards,.modes{grid-template-columns:minmax(0,1fr)}
+.rc{min-height:0}.rc:nth-child(2){transform:none}
+.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ba{grid-template-columns:minmax(0,1fr)}.ba .arrow{transform:rotate(90deg)}
+.arch{grid-template-columns:minmax(0,1fr)}.side::before{display:none}
+.small{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <span class="disp">Hailee Kiesecker</span>
+  <ul><li><a href="#projects">Projects</a></li><li><a href="#research">Research</a></li><li><a href="#experience">Experience</a></li><li><a href="https://github.com/hkhailee">GitHub</a></li><li><a href="https://www.linkedin.com/in/hailee-struck">LinkedIn</a></li></ul>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="lede">
+      <h1>I build the pipelines that turn raw data into things people use.</h1>
+      <p><strong>Data engineer in Boise, Idaho,</strong> with 5 years of experience, the last 3 spent building data pipelines on Databricks and Azure. M.S. in Computer Science, with a thesis on self-supervised GANs. Outside work, I build web apps, data tools and games, usually with a Python data layer underneath.</p>
+    </div>
+    <div class="flow" role="figure" aria-label="Each project shown as a flow from data source to process to product">
+      <div class="fhead"><span>Raw source</span><span>What I built to process it</span><span>Result</span></div>
+      <div id="rows"></div>
+      <div class="key"><span><b style="background:var(--pink)"></b>Side projects and research</span><span><b style="background:var(--deep)"></b>Day job</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band sec" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="intro">Things I've built outside work, mostly full-stack apps with a data or ML service at the core.</p>
+
+    <article class="proj">
+      <div>
+        <span class="status live">Working tool</span>
+        <h3>memories-tool</h3>
+        <p class="what">A local-only tool that indexes my Apple Photos library and sorts it into categories with self-supervised ML. Nothing leaves the Mac.</p>
+        <ul>
+          <li>Indexes a Photos library of any size into SQLite (dates, places and Apple's labels), reading it in place without changing anything.</li>
+          <li>Embeds each photo with DINOv2 and clusters the photos with SCAN, the same method I used in my thesis, without needing labels.</li>
+          <li>Tuned the clustering by scoring settings against Apple's own labels (NMI and purity) and chose a lower entropy weight than the paper's, so big themes like people stay together.</li>
+          <li>Names clusters automatically and builds year and category folders of shortcuts to the originals, without copying a single photo.</li>
+        </ul>
+        <p><a href="https://github.com/hkhailee/memories-tool">View the code on GitHub</a></p>
+        <div class="tags"><span>Python</span><span>PyTorch</span><span>DINOv2</span><span>SCAN</span><span>SQLite</span><span>Privacy</span></div>
+      </div>
+      <div class="vis">
+        <div class="steps" aria-label="memories-tool pipeline in four steps">
+          <div><b>Index</b>Read the Photos library into SQLite</div>
+          <div><b>Embed</b>DINOv2 features for every photo</div>
+          <div><b>Cluster</b>SCAN groups photos without labels</div>
+          <div><b>Browse</b>Named folders by year and category</div>
+        </div>
+        <p class="cap">The pipeline. Personal data stays on the Mac and is never committed.</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="status live">Working app</span>
+        <h3>PokeDeckBuilder</h3>
+        <p class="what">A Pokémon Trading Card Game deck builder. Pick a few cards you like and it fills in the rest of a 60-card deck based on what players actually run in tournaments.</p>
+        <ul>
+          <li>A .NET worker loads about 20,000 cards from the Pokémon TCG API and 14,500 tournament decklists from Limitless TCG into PostgreSQL.</li>
+          <li>A Python ML service completes the deck from card co-occurrence in tournament decks, weighting decks that placed higher.</li>
+          <li>Handles rotation: an older card that's no longer legal is swapped for the current version of that Pokémon.</li>
+          <li>The whole stack (worker, API, ML service, Postgres) starts with one Docker Compose command.</li>
+        </ul>
+        <p><a href="https://github.com/hkhailee/PokeDeckBuilder">View the code and demo video on GitHub</a></p>
+        <div class="tags"><span>React + Vite</span><span>ASP.NET Core</span><span>.NET worker</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span></div>
+      </div>
+      <div class="vis">
+        <div class="arch" aria-label="PokeDeckBuilder architecture">
+          <div class="box wide down"><h4>React + Vite frontend</h4><p>Pick seed cards, get a full deck</p></div>
+          <div class="box side down"><h4>ASP.NET Core API</h4><p>Card search and deck requests</p></div>
+          <div class="box hot down"><h4>FastAPI ML service</h4><p>Co-occurrence model completes the deck</p></div>
+          <div class="box wide down"><h4>PostgreSQL</h4><p>About 20,000 cards and 14,500 tournament decklists</p></div>
+          <div class="box wide"><h4>.NET ingestion worker</h4><p>Pulls from the Pokémon TCG API and Limitless TCG</p></div>
+        </div>
+        <p class="cap">System architecture, all running in Docker. The ML service is separate so the model can change without touching the app.</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="status live">Working app</span>
+        <h3>woah_grants</h3>
+        <p class="what">Browse US federal grants by state, or see the biggest new awards nationwide, with a plain-English summary of what each grant pays for.</p>
+        <ul>
+          <li>Pulls live grant data from the USAspending API: the latest awards for any state, plus the 10 largest new grants of the last 9 months.</li>
+          <li>Gemini writes the plain-English summaries, while the yearly funding math is done in code so the model never makes up numbers.</li>
+          <li>Caches results (the top-10 list for an hour, summaries for a day) so the same grant is never summarized twice.</li>
+          <li>Rate-limits each visitor and caps daily model calls to protect the API quota.</li>
+          <li>Keeps the API key in .NET user secrets and sends it in a request header, so it never shows up in logs.</li>
+        </ul>
+        <p><a href="https://github.com/hkhailee/woah_grants">View the code and demo on GitHub</a></p>
+        <div class="tags"><span>ASP.NET Core</span><span>React + TypeScript</span><span>USAspending API</span><span>Gemini</span><span>Caching</span><span>Rate limiting</span></div>
+      </div>
+      <div class="vis">
+        <div class="steps" aria-label="woah_grants request flow in four steps">
+          <div><b>USAspending</b>Public federal grant data</div>
+          <div><b>Server</b>ASP.NET Core with caching and rate limits</div>
+          <div><b>Summarize</b>Gemini explains the grant; code does the math</div>
+          <div><b>Browse</b>React page by state or biggest awards</div>
+        </div>
+        <p class="cap">How a request flows. No database: results are cached in memory.</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="status live">Working tool</span>
+        <h3>Need2Know</h3>
+        <p class="what">A local MCP server that hides private data from Claude. When Claude reads a file, names, emails, API keys and your own codenames become placeholders. When it writes, the real values go back in on your machine.</p>
+        <ul>
+          <li>Detection is built on Presidio, combining regex recognizers for structured data, a custom recognizer for API keys and tokens, GLiNER for people, organizations and places, and a list of your own private terms.</li>
+          <li>Each value keeps a stable placeholder for the whole conversation, so reads and later writes line up. Mappings live only in memory and expire after an hour of inactivity.</li>
+          <li>Refuses to save a file that contains a placeholder it no longer recognizes, rather than writing <code class="tok">[PERSON_1]</code> literally.</li>
+          <li>Logs missed and wrong redactions for future fine-tuning without storing the private text itself, keeping only a keyed fingerprint, the value's shape, and context with sensitive parts replaced.</li>
+          <li>Documented honestly as best-effort, not a security boundary.</li>
+        </ul>
+        <p><a href="https://github.com/hkhailee/Need2Know">View the code on GitHub</a></p>
+        <div class="tags"><span>Python</span><span>FastMCP</span><span>Presidio</span><span>GLiNER</span><span>NER</span><span>Privacy</span></div>
+      </div>
+      <div class="vis">
+        <div class="ba">
+          <div class="pane"><b>File on disk</b><mark class="pii">Jane Doe</mark> &lt;<mark class="pii">jane@x.io</mark>&gt; owns <mark class="pii">Project Falcon</mark></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="pane"><b>What Claude reads</b><code class="tok">[PERSON_1]</code> &lt;<code class="tok">[EMAIL_1]</code>&gt; owns <code class="tok">[CODENAME_1]</code></div>
+          <div class="pane"><b>What Claude writes</b>Hi <code class="tok">[PERSON_1]</code>, re: <code class="tok">[CODENAME_1]</code></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="pane"><b>Saved to disk</b>Hi <mark class="pii">Jane Doe</mark>, re: <mark class="pii">Project Falcon</mark></div>
+        </div>
+        <p class="cap">A read and a write, using the example from the README.</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="status">In progress</span>
+        <h3>IRLGE</h3>
+        <p class="what">IRL Grand Exchange: real-world markets traded as Old School RuneScape items. Each in-game resource is matched to a real stock or fund, so logs follow a timber ETF and silver bars follow a silver trust.</p>
+        <ul>
+          <li>A scheduled Databricks job pulls daily price bars for every item from the Massive (formerly Polygon.io) API after US market close.</li>
+          <li>Raw layer first: a reference table of items and a raw prices table with one row per ticker per trading day, kept exactly as the source sent it.</li>
+          <li>Backfills a year of history on the first run, and automatically backfills any new item added later. A run fails loudly and names the ticker if a source returns nothing.</li>
+          <li>The API key lives in a Databricks secret scope, never in the code. Before choosing a data source, I wrote a probe notebook to test which price APIs the Free Edition network allows.</li>
+          <li>Next: staged and curated layers on top of the raw data.</li>
+        </ul>
+        <div class="tags"><span>Databricks</span><span>PySpark</span><span>Python</span><span>Scheduled jobs</span><span>Secret scopes</span><span>REST APIs</span></div>
+      </div>
+      <div class="vis">
+        <div class="ge" aria-label="Grand Exchange items and the real tickers they track">
+          <div class="gehead"><span>GE item</span><span>Tracks</span><span>Real-world asset</span></div>
+          <div class="gerow"><b>Logs</b><code class="tok">WOOD</code><span>Global timber and forestry ETF</span></div>
+          <div class="gerow"><b>Crude oil</b><code class="tok">USO</code><span>United States Oil Fund</span></div>
+          <div class="gerow"><b>Stone</b><code class="tok">VMC</code><span>Vulcan Materials</span></div>
+          <div class="gerow"><b>Silver bar</b><code class="tok">SLV</code><span>iShares Silver Trust</span></div>
+          <div class="gerow"><b>Grain</b><code class="tok">DBA</code><span>Invesco DB Agriculture Fund</span></div>
+          <div class="gerow"><b>Bucket of milk</b><code class="tok">LWAY</code><span>Lifeway Foods</span></div>
+        </div>
+        <p class="cap">The 6 starting items. Adding one is a single line in the setup notebook.</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <span class="status live">Playable</span>
+        <h3>TinyGods</h3>
+        <p class="what">An iPhone universe simulator. You pick the rules of a world, then watch little autonomous agents live by them for centuries.</p>
+        <ul>
+          <li>Rule cards feed a simulation that runs years in seconds, and an end-of-time report shows what the world became.</li>
+          <li>Three modes: pick rules and watch, a story mode that asks for a choice at each milestone, and a history mode set from 1000 to 2000 CE.</li>
+          <li>A strategy layer adds a planet health bar, command points for directives, and graded missions.</li>
+        </ul>
+        <div class="tags"><span>iOS</span><span>Simulation</span><span>Agents</span><span>Game design</span></div>
+      </div>
+      <div class="vis">
+        <div class="cards" aria-label="Example rule cards">
+          <div class="rc"><small>Knowledge</small><p>Everyone learns how plumbing works in school</p></div>
+          <div class="rc"><small>Society</small><p>Settlements share food after a bad harvest</p></div>
+          <div class="rc"><small>Industry</small><p>Factories may burn coal freely</p></div>
+        </div>
+        <div class="health">Planet health<div class="bar"><i></i></div></div>
+        <div class="modes"><div><b>Classic</b>Pick rules, watch</div><div><b>Story</b>Choose at milestones</div><div><b>History</b>1000 to 2000 CE</div></div>
+        <p class="cap">Drawn sketch of the game's parts, not a screenshot.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="band sec" id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <article class="proj">
+      <div>
+        <span class="status">M.S. thesis, Boise State, 2023</span>
+        <h3>Self-supervised conditional image generation without labeled data</h3>
+        <p class="what">Can a conditional image generator learn to translate images when nobody has labeled the training set?</p>
+        <ul>
+          <li>Proposed a framework that pairs a conditional GAN with semantic clustering, so the model labels its own data through self-supervised classification.</li>
+          <li>Tested it on a small set of unlabeled mobile UI screens, with promising results.</li>
+          <li>While working with NVIDIA's StyleGAN2-ADA codebase, found and submitted a fix for an incorrect command-line flag in its docs (<a href="https://github.com/NVlabs/stylegan2-ada-pytorch/pull/149">PR #149</a>).</li>
+        </ul>
+        <p><a href="https://scholarworks.boisestate.edu/td/2044">Read the thesis at Boise State ScholarWorks</a></p>
+        <p class="what" style="font-size:16px;margin-bottom:6px">Research code on GitHub:</p>
+        <ul>
+          <li><a href="https://github.com/hkhailee/GOLDEN_unsupervised">GOLDEN_unsupervised</a>: SCAN adapted to cluster RICO mobile UI screens without labels, with a step-by-step guide to training it on a custom dataset.</li>
+          <li><a href="https://github.com/hkhailee/VGG-siamese-distance-measure">VGG-siamese-distance-measure</a>: a triplet-loss Siamese network for measuring how close generated UI images are to real ones.</li>
+          <li><a href="https://github.com/hkhailee/Recommender_systems">Recommender_systems</a>: finds visually similar app screens from a single screenshot.</li>
+        </ul>
+      </div>
+      <div class="vis">
+        <div class="steps" aria-label="Thesis method in four steps">
+          <div><b>Unlabeled images</b>A small set of mobile UI screens</div>
+          <div><b>Cluster</b>Group by semantic similarity</div>
+          <div><b>Self-label</b>Clusters become the conditions</div>
+          <div><b>Conditional GAN</b>Generates new UI from a chosen class</div>
+        </div>
+        <p class="cap">The method, simplified.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band exp" id="experience">
+  <div class="wrap grid">
+    <div>
+      <h2>Experience</h2>
+      <p>5 years in data engineering at J.R. Simplot: 2 supporting the legacy systems, then 3 building the Databricks and Azure pipelines that replace them. Before that, I did machine learning research at Boise State. I like owning a problem from discovery through delivery, and I tend to set the team's standards along the way.</p>
+      <div class="skillgroups">
+        <div><h4>Languages</h4><div class="skills"><span>Python</span><span>SQL</span><span>T-SQL</span><span>C#</span><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>PowerShell</span></div></div>
+        <div><h4>Data and cloud</h4><div class="skills"><span>PySpark</span><span>Azure Databricks</span><span>SSIS</span><span>ETL pipelines</span><span>Data modeling</span><span>Data warehousing</span><span>API integration</span><span>PostgreSQL</span><span>SQLite</span></div></div>
+        <div><h4>Microsoft stack</h4><div class="skills"><span>Power BI</span><span>SQL Server</span><span>Azure DevOps</span><span>Power Automate</span><span>ASP.NET Core</span></div></div>
+        <div><h4>Machine learning</h4><div class="skills"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>Computer vision</span><span>GANs</span><span>Self-supervised learning</span><span>NLP</span><span>MLflow</span></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="role">
+        <h3>Business Intelligence Engineer</h3>
+        <div class="when">J.R. Simplot Company, Boise (Sep 2022 to present)</div>
+        <ul>
+          <li>Leading the migration of 4 ERP systems to Azure Databricks, consolidating country-level sources into one Power BI semantic model used across 5 countries on 4 continents.</li>
+          <li>Built region-specific PySpark pipelines that conform each ERP's schema into a shared set of unified tables.</li>
+          <li>Work directly with business stakeholders to define reporting requirements and reconcile conflicting definitions between ERP systems.</li>
+          <li>Refactored legacy code to cut maintenance overhead, documenting the business rules hidden in undocumented logic.</li>
+          <li>Designed a UAT branching strategy so changes waiting on business approval no longer overwrite each other's data.</li>
+          <li>Mentored 3 junior engineers on Databricks and pipeline design.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>Enterprise Data Engineer</h3>
+        <div class="when">J.R. Simplot Company, Boise (Sep 2021 to Sep 2022)</div>
+        <ul>
+          <li>Built an NLP classification model that categorizes IT tickets automatically, replacing manual triage.</li>
+          <li>Built and maintained SSIS and SQL ETL workflows for the food, agriculture and global services divisions.</li>
+          <li>Automated user story creation in Azure DevOps with Power Automate.</li>
+          <li>Monitored Control-M jobs and resolved data and system failures, keeping 90% on-time resolution against SLA targets.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>Graduate Research Assistant, Machine Learning</h3>
+        <div class="when">Boise State University (May 2020 to May 2021)</div>
+        <ul>
+          <li>Built and trained PyTorch models for conditional image generation and self-supervised classification on unlabeled data.</li>
+          <li>Designed the framework combining conditional GANs with semantic clustering that became my published master's thesis.</li>
+          <li>Taught and supported undergraduate programming and software engineering courses.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>Earlier roles</h3>
+        <ul>
+          <li><b>Operations Specialist, CoreScreening Inc.</b> (Mar 2019 to Aug 2021): vendor API integrations with development teams, with under-24-hour turnaround on submitted issues.</li>
+          <li><b>Web Development Intern, Ada County Highway District</b> (May 2018 to Feb 2019): Power BI dashboards, Power Apps applications and SQL data warehouse support.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>Education</h3>
+        <div class="when">Boise State University</div>
+        <ul>
+          <li>M.S., Computer Science (machine learning), 2023</li>
+          <li>B.S., Computer Science, 2020</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Hailee Kiesecker, data engineer in Boise, Idaho. Open to remote roles. Code at <a href="https://github.com/hkhailee">github.com/hkhailee</a>, and find me on <a href="https://www.linkedin.com/in/hailee-struck">LinkedIn</a>.</div></footer>
+
+<script>
+{
+  const rows=[
+    {a:"4 ERP systems",as:"Different schemas and rules",b:"Semantic modeling",bs:"Shared definitions across systems",c:"Global Power BI model",cs:"Day job",mine:false},
+    {a:"Apple Photos library",as:"Any size library",b:"DINOv2 + SCAN",bs:"Runs on-device",c:"memories-tool",cs:"Photo clustering",mine:true},
+    {a:"Cards and decklists",as:"20,000 cards, 14,500 decks",b:"Ingestion + FastAPI ML",bs:"Co-occurrence model",c:"PokeDeckBuilder",cs:"Deck builder app",mine:true},
+    {a:"Federal grant data",as:"USAspending API",b:"ASP.NET + Gemini",bs:"Cached, rate-limited",c:"woah_grants",cs:"Grant explorer",mine:true},
+    {a:"Real market prices",as:"Daily, after US close",b:"Databricks job",bs:"Raw layer, secret scope",c:"IRLGE",cs:"IRL Grand Exchange",mine:true},
+    {a:"Text with private data",as:"Names, emails, numbers",b:"Presidio + GLiNER",bs:"Local MCP server",c:"Need2Know",cs:"Safe AI prompts",mine:true},
+    {a:"Unlabeled UI screens",as:"Small image set",b:"Clustering + cGAN",bs:"Self-supervised",c:"MS thesis",cs:"Generated UI",mine:true}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  document.getElementById("rows").innerHTML=rows.map(r=>
+    `<div class="frow">
+      <div class="chip c1">${esc(r.a)}<small>${esc(r.as)}</small></div>
+      <div class="pipe p1"><i></i></div>
+      <div class="chip c2">${esc(r.b)}<small>${esc(r.bs)}</small></div>
+      <div class="pipe p2"><i></i></div>
+      <div class="chip out c3${r.mine?" mine":""}">${esc(r.c)}<small>${esc(r.cs)}</small></div>
+    </div>`).join("");
+}
+</script>
+</body>
+</html>
