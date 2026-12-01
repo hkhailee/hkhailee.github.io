@@ -29,7 +29,7 @@ nav .disp{font-size:18px}
 nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
 nav a{color:var(--ink);text-decoration:none;font-weight:500;display:inline-block;padding:10px 0}
 nav a:hover{color:var(--pinkink)}
-.hero h1{font-size:clamp(40px,7vw,72px)}
+.hero h1{font-size:clamp(32px,4.4vw,50px)}
 .lede{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
 .lede p{margin:0;font-size:17px;color:var(--soft);max-width:60ch}
 .lede strong{color:var(--ink);font-weight:600}
@@ -43,8 +43,8 @@ nav a:hover{color:var(--pinkink)}
 .chip small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
 .chip.out{background:var(--deep);color:var(--deepink);border-color:var(--deep);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px}
 .chip.out small{color:#9fbfcb;font-family:Inter,sans-serif;font-weight:400}
-.chip.out.mine{background:var(--pink);border-color:var(--pink);color:#fff}
-.chip.out.mine small{color:#ffe1ec}
+.chip.out.mine{background:var(--card);border:1.5px solid var(--pink);color:var(--ink)}
+.chip.out.mine small{color:var(--soft)}
 .pipe{position:relative;height:2px;background:var(--line);margin:0 4px}
 .pipe::after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left:7px solid var(--line);border-right:0}
 .pipe i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--pink);animation:run 2.4s linear infinite}
@@ -159,7 +159,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
 <header class="band hero">
   <div class="wrap">
     <div class="lede">
-      <h1>From idea to working prototype, fast, with real data underneath.</h1>
+      <h1>Hi, I'm Hailee. I build data pipelines and the apps on top of them.</h1>
       <p><strong>Data engineer in Boise, Idaho,</strong> with 5 years of experience, the last 3 spent building data pipelines on Databricks and Azure. M.S. in Computer Science, with a thesis on self-supervised GANs. Outside work, I build web apps, data tools and games, usually with a Python data layer underneath.</p>
     </div>
     <div class="flow" role="figure" aria-label="Each project shown as a flow from data source to process to product">
@@ -441,11 +441,11 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   const rows=[
     {a:"4 ERP systems",as:"Different schemas and rules",b:"Semantic modeling",bs:"Shared definitions across systems",c:"Global Power BI model",cs:"Day job",mine:false},
     {a:"Apple Photos library",as:"Any size library",b:"DINOv2 + SCAN",bs:"Runs on-device",c:"memories-tool",cs:"Photo clustering",mine:true},
-    {a:"Cards and decklists",as:"20,000 cards, 14,500 decks",b:"Ingestion + FastAPI ML",bs:"Co-occurrence model",c:"PokeDeckBuilder",cs:"Deck builder app",mine:true},
+    {a:"Cards and decklists",as:"20,000 cards, 14,500 decks",b:"Data loader + ML service",bs:"Co-occurrence model",c:"PokeDeckBuilder",cs:"Deck builder app",mine:true},
     {a:"Federal grant data",as:"USAspending API",b:"ASP.NET + Gemini",bs:"Cached, rate-limited",c:"woah_grants",cs:"Grant explorer",mine:true},
     {a:"Real market prices",as:"Daily, after US close",b:"Databricks job",bs:"Raw layer, secret scope",c:"IRLGE",cs:"IRL Grand Exchange",mine:true},
-    {a:"Text with private data",as:"Names, emails, numbers",b:"Presidio + GLiNER",bs:"Local MCP server",c:"Need2Know",cs:"Safe AI prompts",mine:true},
-    {a:"Unlabeled UI screens",as:"Small image set",b:"Clustering + cGAN",bs:"Self-supervised",c:"MS thesis",cs:"Generated UI",mine:true}
+    {a:"Text with private data",as:"Names, emails, numbers",b:"Presidio + GLiNER",bs:"Local MCP server",c:"Need2Know",cs:"Private data redaction",mine:true},
+    {a:"Unlabeled UI screens",as:"Small image set",b:"Clustering + cGAN",bs:"Self-supervised",c:"M.S. thesis",cs:"Generated UI",mine:true}
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   document.getElementById("rows").innerHTML=rows.map(r=>
