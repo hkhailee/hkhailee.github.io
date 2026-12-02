@@ -66,6 +66,7 @@ nav a:hover{color:var(--pinkink)}
 .status.live{background:var(--pink);color:#fff}
 .vis{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px)}
 .vis .cap{font-size:13px;color:var(--soft);margin:12px 0 0}
+.demo{display:block;max-width:100%;max-height:460px;width:auto;margin:0 auto 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 .arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 20px;position:relative}
 .box{border:1.5px solid var(--ink);border-radius:10px;padding:12px;background:var(--bg);position:relative}
 .box h4{margin:0 0 2px;font:700 16px/1.2 "Space Grotesk",sans-serif}
@@ -216,6 +217,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
         <div class="tags"><span>React + Vite</span><span>ASP.NET Core</span><span>.NET worker</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span></div>
       </div>
       <div class="vis">
+        <video class="demo" src="media/pokedeckbuilder-demo.mp4" poster="media/pokedeckbuilder-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo: searching for Charizard, picking seed cards and building a full 60-card deck"></video>
         <div class="arch" aria-label="PokeDeckBuilder architecture">
           <div class="box wide down"><h4>React + Vite frontend</h4><p>Pick seed cards, get a full deck</p></div>
           <div class="box side down"><h4>ASP.NET Core API</h4><p>Card search and deck requests</p></div>
@@ -223,7 +225,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
           <div class="box wide down"><h4>PostgreSQL</h4><p>About 20,000 cards and 14,500 tournament decklists</p></div>
           <div class="box wide"><h4>.NET ingestion worker</h4><p>Pulls from the Pokémon TCG API and Limitless TCG</p></div>
         </div>
-        <p class="cap">System architecture, all running in Docker. The ML service is separate so the model can change without touching the app.</p>
+        <p class="cap">The app in action, then its architecture, all running in Docker. The ML service is separate so the model can change without touching the app.</p>
       </div>
     </article>
 
@@ -243,13 +245,14 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
         <div class="tags"><span>ASP.NET Core</span><span>React + TypeScript</span><span>USAspending API</span><span>Gemini</span><span>Caching</span><span>Rate limiting</span></div>
       </div>
       <div class="vis">
+        <video class="demo" src="media/woah-grants-demo.mp4" poster="media/woah-grants-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo: browsing the biggest new federal grants and generating a plain-English summary"></video>
         <div class="steps" aria-label="woah_grants request flow in four steps">
           <div><b>USAspending</b>Public federal grant data</div>
           <div><b>Server</b>ASP.NET Core with caching and rate limits</div>
           <div><b>Summarize</b>Gemini explains the grant; code does the math</div>
           <div><b>Browse</b>React page by state or biggest awards</div>
         </div>
-        <p class="cap">How a request flows. No database: results are cached in memory.</p>
+        <p class="cap">The app in action, then how a request flows. No database: results are cached in memory.</p>
       </div>
     </article>
 
@@ -447,6 +450,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
     {a:"Text with private data",as:"Names, emails, numbers",b:"Presidio + GLiNER",bs:"Local MCP server",c:"Need2Know",cs:"Private data redaction",mine:true},
     {a:"Unlabeled UI screens",as:"Small image set",b:"Clustering + cGAN",bs:"Self-supervised",c:"M.S. thesis",cs:"Generated UI",mine:true}
   ];
+  try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){for(const v of document.querySelectorAll('video.demo')){v.removeAttribute('autoplay');v.pause();v.controls=true}}}catch(e){}
   const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   document.getElementById("rows").innerHTML=rows.map(r=>
     `<div class="frow">
